@@ -1,11 +1,14 @@
 import Messenger from './components/Messenger';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import AccountProvider from './context/AccountProvider';
 
 function App() {
-  const clientId = '486719024657-cq5d0ea3g9f1u6q6ltgg0r35tvel6plo.apps.googleusercontent.com'; 
+  const clientId = process.env.REACT_APP_GOOGLE_CLIENT_ID;
   return (
     <GoogleOAuthProvider clientId={clientId}>
+      <AccountProvider>
       <Messenger/>
+      </AccountProvider>
     </GoogleOAuthProvider>
   );
 }
