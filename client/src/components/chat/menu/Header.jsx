@@ -1,9 +1,10 @@
-import React, { useContext } from "react";
-import { AccountContext } from "../../context/AccountProvider";
+import React, { useContext, useState } from "react";
+import { AccountContext } from "../../../context/AccountProvider";
 import { Box, styled } from "@mui/material";
 import ChatSharpIcon from "@mui/icons-material/ChatSharp";
 import DonutLargeSharpIcon from "@mui/icons-material/DonutLargeSharp";
 import HeaderMenu from "./HeaderMenu";
+import InfoDrawer from "../../Drawer/InfoDrawer";
 
 const Component = styled(Box)`
   display: flex;
@@ -35,21 +36,29 @@ const Image = styled("img")({
   width: 40,
   height: 40,
   borderRadius: "50%",
+ "&:hover": {
+    cursor: "pointer",
+  },
 });
 
 function Header() {
   const { account } = useContext(AccountContext);
+  const [openDrawer, setOpenDrawer] = useState(false);
+  const toggleDrawer = () => {
+    setOpenDrawer(true);
+  };
   return (
     <>
       <Component>
         {" "}
-        <Image src={account.picture} alt="Profile" />
+        <Image src={account.picture} alt="Profile" onClick={()=>toggleDrawer()}/>
         <Wrapper>
           <DonutLargeSharpIcon />
           <ChatSharpIcon />
-          <HeaderMenu />
+          <HeaderMenu setOpenDrawer={setOpenDrawer}/>
         </Wrapper>
       </Component>
+      <InfoDrawer open={openDrawer} setOpen = {setOpenDrawer} />
     </>
   );
 }

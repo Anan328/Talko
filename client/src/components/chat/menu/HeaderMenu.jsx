@@ -9,7 +9,7 @@ const MenuOption = styled(MenuItem)`
   padding: 15px 60px 5px 24px;
   color: #4a4a4a;
 `;
-function HeaderMenu() {
+function HeaderMenu({setOpenDrawer}) {
   const [open, setOpen] = useState(null);
   const handleClose = () => {
     setOpen(null);
@@ -25,7 +25,7 @@ function HeaderMenu() {
         keepMounted
         open={open}
         onClose={handleClose}
-        getContentAnchorEl={null}
+        getcontentanchorel={null}
         anchorOrigin={{
           vertical: "bottom",
           horizontal: "center",
@@ -35,8 +35,8 @@ function HeaderMenu() {
           horizontal: "right",
         }}
       >
-        <MenuOption onClick={handleClose}>Profile</MenuOption>
-        <MenuOption onClick={handleClose}>My account</MenuOption>
+        <MenuOption onClick={()=>{handleClose(); setOpenDrawer(true);}}>Profile</MenuOption>
+        <MenuOption onClick={()=>{handleClose(); setOpenDrawer(true);}}>My account</MenuOption>
         <MenuOption onClick={handleClose}>Logout</MenuOption>
       </Menu>
     </>
