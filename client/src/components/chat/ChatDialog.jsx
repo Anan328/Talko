@@ -1,7 +1,9 @@
 import { Dialog, Box, styled } from "@mui/material";
-import React from "react";
+import React, { useContext } from "react";
 import Menu from "./menu/Menu";
 import EmptyChat from "./chat/EmptyChat";
+import ChatBox from "./chat/ChatBox";
+import { AccountContext } from "../../context/AccountProvider";
 
 const Component = styled(Box)`
   display: flex;
@@ -30,6 +32,7 @@ const dialogStyle = {
 };
 
 function ChatDialog() {
+  const {person} = useContext(AccountContext);
   return (
     <Dialog
       open={true}
@@ -39,10 +42,12 @@ function ChatDialog() {
     >
       <Component>
         <LeftComponent>
-          <Menu />
+          <Menu/>
         </LeftComponent>
         <RightComponent>
-          <EmptyChat />
+          {Object.keys(person).length ? <ChatBox/>  : <EmptyChat /> }
+          {/*<EmptyChat />*/}
+          {/*<ChatBox/>*/}
         </RightComponent>
       </Component>
     </Dialog>

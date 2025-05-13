@@ -15,7 +15,7 @@ const StyledDivider = styled(Divider)`
   opacity: 0.6;
 `;
 
-function Conversations() {
+function Conversations({ searchText }) {
   const { account } = useContext(AccountContext);
   const [users, setUsers] = useState([]);
   useEffect(() => {
@@ -26,15 +26,19 @@ function Conversations() {
     };
     fetchData();
   }, []);
+  const filteredUsers = users.filter((user) => {
+    return user?.name?.toLowerCase().includes(searchText.toLowerCase());
+  });
+  console.log(filteredUsers);
   return (
     <Component>
-      {users.map(
+      {filteredUsers.map(
         (user) =>
           user.sub !== account.sub && (
-            <>
+            <React.Fragment key={user._id}>
               <StyledDivider />
               <Conversation user={user} />
-            </>
+            </React.Fragment>
           )
       )}
     </Component>

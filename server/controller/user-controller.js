@@ -1,8 +1,7 @@
 import User from "../model/user.js";
 
 export const addUser = async (req, res) => {
-    console.log("User data", req.body);
-    
+    // console.log("User data", req.body);
   try {
     let exist = await User.findOne({ sub: req.body.sub });
     if (exist) {

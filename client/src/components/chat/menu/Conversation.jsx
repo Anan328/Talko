@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { styled, Box, Typography } from "@mui/material";
-
+import { AccountContext } from '../../../context/AccountProvider';
+import { setConversation } from '../../../service/api';
 const Component = styled(Box)`
     height: 45px;
     display: flex;
@@ -26,8 +27,13 @@ const UserName = styled(Typography)`
 `;
 
 function Conversation({user}) {
+  const {account,setPerson} = useContext(AccountContext);
+  const getUser = async () =>{
+    setPerson(user);
+    await setConversation({senderId: account.sub, receiverId: user.sub});
+  }
   return (
-    <Component>
+    <Component onClick={() => getUser()}>
         <Box><Image src={user.picture} alt='displayPicture'/></Box>
         <Box>
             <Box>

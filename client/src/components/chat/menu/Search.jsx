@@ -31,12 +31,12 @@ const InputField = styled(InputBase)`
     height: 15px;
     font-size: 14px;
 `
-function Search() {
+function Search({setSearchText}) {
   return (
     <Component>
         <Wrapper>
         <Icon><SearchIcon fontSize='small'/></Icon>
-        <InputField placeholder='Search or start a new chat'/>
+        <InputField placeholder='Search or start a new chat'  onChange={(e)=>setSearchText(e.target.value)}/>
         </Wrapper>
     </Component>
     

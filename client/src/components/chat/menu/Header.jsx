@@ -26,7 +26,7 @@ const Wrapper = styled(Box)`
   & > *:hover {
     background-color: #f2f2f2;
   }
-  & > first-child {
+  & > :first-of-type {
     margin-right: 8px;
     margin-top: 2px;
   }
@@ -51,7 +51,7 @@ function Header() {
     <>
       <Component>
         {" "}
-        <Image src={account.picture} alt="Profile" crossOrigin="anonymous" onClick={()=>toggleDrawer()}/>
+        <Image src={account.picture} alt="Profile"  onClick={()=>toggleDrawer()}/>
         <Wrapper>
           <DonutLargeSharpIcon />
           <ChatSharpIcon />
