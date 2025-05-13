@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const url = 'http://localhost:8000/';
+const url = 'http://localhost:8000';
 
 export const addUser = async (data) => {
   try {
@@ -10,3 +10,12 @@ export const addUser = async (data) => {
     console.log("Error while calling addUser API", error.message);
   }
 }
+
+export const getUsers = async () => {
+  try {
+    let response =  await axios.get(`${url}/users`);
+    return response.data;
+  } catch (error) {
+    console.log("Error while calling getUsers API", error.message);
+  }
+};

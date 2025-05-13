@@ -51,7 +51,7 @@ function Header() {
     <>
       <Component>
         {" "}
-        <Image src={account.picture} alt="Profile" onClick={()=>toggleDrawer()}/>
+        <Image src={account.picture} alt="Profile" crossOrigin="anonymous" onClick={()=>toggleDrawer()}/>
         <Wrapper>
           <DonutLargeSharpIcon />
           <ChatSharpIcon />
