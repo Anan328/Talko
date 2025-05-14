@@ -36,7 +36,7 @@ function Search({setSearchText}) {
     <Component>
         <Wrapper>
         <Icon><SearchIcon fontSize='small'/></Icon>
-        <InputField placeholder='Search or start a new chat'  onChange={(e)=>setSearchText(e.target.value)}/>
+        <InputField placeholder='Search or start a new chat' onChange={(e)=>setSearchText(e.target.value)}/>
         </Wrapper>
     </Component>
     

@@ -5,6 +5,7 @@ import ChatSharpIcon from "@mui/icons-material/ChatSharp";
 import DonutLargeSharpIcon from "@mui/icons-material/DonutLargeSharp";
 import HeaderMenu from "./HeaderMenu";
 import InfoDrawer from "../../Drawer/InfoDrawer";
+import { emptyProfilePicture } from "../../../constants/data";
 
 const Component = styled(Box)`
   display: flex;
@@ -51,7 +52,7 @@ function Header() {
     <>
       <Component>
         {" "}
-        <Image src={account.picture} alt="Profile"  onClick={()=>toggleDrawer()}/>
+        <Image src={account.picture || emptyProfilePicture } alt="Profile"  onClick={()=>toggleDrawer()}/>
         <Wrapper>
           <DonutLargeSharpIcon />
           <ChatSharpIcon />

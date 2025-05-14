@@ -29,7 +29,7 @@ function Conversations({ searchText }) {
   const filteredUsers = users.filter((user) => {
     return user?.name?.toLowerCase().includes(searchText.toLowerCase());
   });
-  console.log(filteredUsers);
+  // console.log(filteredUsers);
   return (
     <Component>
       {filteredUsers.map(

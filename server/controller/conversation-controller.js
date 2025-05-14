@@ -24,3 +24,16 @@ export const newConversation = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+export const getConversation = async (req, res) => {
+  try {
+    const { senderId, receiverId } = req.body;
+    let conversation = await Conversation.findOne({
+      members: { $all: [senderId, receiverId] },
+    });
+    return res.status(200).json(conversation);
+  } catch (error) {
+    console.log("Error while getting conversation", error.message);
+    res.status(500).json({ message: error.message });
+  }
+};
