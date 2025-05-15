@@ -16,3 +16,13 @@ export const newMessage = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+export const getMessages = async (req,res) =>{
+  try{
+    const messages = await Message.find({conversationId:req.params.id});
+    res.status(200).json(messages);
+  }catch (error) {
+    console.log("Error while fetching messages", error.message);
+    res.status(500).json({ message: error.message });
+  }
+}

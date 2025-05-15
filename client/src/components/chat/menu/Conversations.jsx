@@ -20,27 +20,33 @@ function Conversations({ searchText }) {
   const [users, setUsers] = useState([]);
   useEffect(() => {
     const fetchData = async () => {
-      const response = await getUsers();
-      setUsers(response);
-      // console.log(response);
+      try {
+        const response = await getUsers();
+        setUsers(response);
+      } catch (error) {
+        console.error("Failed to fetch users:", error);
+        setUsers([]);
+      }
     };
     fetchData();
   }, []);
-  const filteredUsers = users.filter((user) => {
+
+  const filteredUsers = (users || []).filter((user) => {
     return user?.name?.toLowerCase().includes(searchText.toLowerCase());
   });
   // console.log(filteredUsers);
   return (
     <Component>
-      {filteredUsers.map(
-        (user) =>
-          user.sub !== account.sub && (
-            <React.Fragment key={user._id}>
-              <StyledDivider />
-              <Conversation user={user} />
-            </React.Fragment>
-          )
-      )}
+      {filteredUsers &&
+        filteredUsers.map(
+          (user) =>
+            user.sub !== account.sub && (
+              <React.Fragment key={user._id}>
+                <StyledDivider />
+                <Conversation user={user} />
+              </React.Fragment>
+            )
+        )}
     </Component>
   );
 }

@@ -42,3 +42,20 @@ export const newMessage = async (data) => {
     console.log("Error while calling newMessage API", error.message);
   }
 };
+
+export const getMessages = async (id) =>{
+  try{
+  const response = await axios.get(`${url}/message/get/${id}`);
+  return response.data;
+  } catch (error) {
+    console.log("Error while calling getMessages API", error.message);
+  }
+}
+
+export const uploadFile = async (data) =>{
+  try{
+    return await axios.post(`${url}/file/upload`,data)
+  }catch (error) {
+    console.log("Error while calling uploadFile API", error.message);
+  }
+}
