@@ -20,8 +20,8 @@ function ChatBox() {
     getConversationDetails();
   }, [person.sub, account.sub]);
   return (
-    <Box style={{ height: "75%" }}>
-      <ChatHeader person={person} />
+    <Box style={{display:'flex', flexDirection:'column', height: "75%" }}>
+      <ChatHeader style={{flex:1}} person={person} />
       <Messages person={person} conversation={conversation} />
     </Box>
   );

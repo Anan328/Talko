@@ -1,113 +1,120 @@
 import { Box, styled, Typography } from "@mui/material";
 import React, { useContext } from "react";
-import { formatDate,downloadMedia } from "../../../utils/common-utils";
+import { formatDate, downloadMedia } from "../../../utils/common-utils";
 import { AccountContext } from "../../../context/AccountProvider";
 import DownloadIcon from "@mui/icons-material/Download";
 import { iconPDF } from "../../../constants/data.js";
+import DefaultFileIcon from "../../../utils/DefaultFileIcon.png";
 
-const Own = styled(Box)`
-  display: flex;
-  gap: 10px;
-  margin: 10px;
-  background: #dcf8c6;
-  word-break: break-word;
-  max-width: 60%;
-  margin-left: auto;
-  padding: 5px;
-  width: fit-content;
-  border-radius: 10px;
-`;
-const Received = styled(Box)`
-  display: flex;
-  gap: 10px;
-  margin: 10px;
-  background: #ffffff;
-  word-break: break-word;
-  max-width: 60%;
-  padding: 5px;
-  width: fit-content;
-  border-radius: 10px;
-`;
-const Text = styled(Typography)`
-  font-size: 14px;
-  padding: 0px 25px 0px 5px;
-`;
-const Time = styled(Typography)`
-  font-size: 10px;
-  color: #919191;
-  word-break: keep-all;
-  margin-top: auto;
-  white-space: nowrap;
-`;
+const MessageBox = styled(Box)(({ theme }) => ({
+  display: "flex",
+  gap: "10px",
+  margin: "10px",
+  wordBreak: "break-word",
+  maxWidth: "80%",
+  padding: "8px",
+  width: "fit-content",
+  borderRadius: "10px",
+  flexDirection: "column",
+  [theme.breakpoints.down("sm")]: {
+    maxWidth: "95%",
+  },
+}));
+
+const Own = styled(MessageBox)({
+  background: "#dcf8c6",
+  marginLeft: "auto",
+});
+
+const Received = styled(MessageBox)({
+  background: "#ffffff",
+});
+
+const Text = styled(Typography)({
+  fontSize: "14px",
+  padding: "0px 10px 0px 5px",
+  wordBreak: "break-word",
+});
+
+const Time = styled(Box)({
+  display: "flex",
+  alignItems: "center",
+  gap: 6,
+  marginTop: 8,
+  justifyContent: "flex-end",
+  fontSize: "12px",
+  color: "#919191",
+  whiteSpace: "nowrap",
+  flexWrap: "wrap",
+});
+
 function Message({ message }) {
   const { account } = useContext(AccountContext);
-  // console.log(account);
 
-  return (
-    <>
-      {account.sub === message.senderId ? (
-        <Own>
-          {message.type === "file" ? (
-            <ImageMessage message={message} />
-          ) : (
-            <TextMessage message={message} />
-          )}
-        </Own>
-      ) : (
-        <Received>
-          {message.type === "file" ? (
-            <ImageMessage message={message} />
-          ) : (
-            <TextMessage message={message} />
-          )}
-        </Received>
-      )}
-    </>
+  return account.sub === message.senderId ? (
+    <Own>{message.type === "file" ? <ImageMessage message={message} /> : <TextMessage message={message} />}</Own>
+  ) : (
+    <Received>{message.type === "file" ? <ImageMessage message={message} /> : <TextMessage message={message} />}</Received>
   );
 }
 
 const ImageMessage = ({ message }) => {
+  const fileName = message.text.split("/").pop();
+  const isPdf = fileName.toLowerCase().includes(".pdf");
+  const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(fileName);
+
   return (
-    <Box style={{ position: "relative", display: "inline-block" }}>
-      {message?.text?.includes(".pdf") ? (
-        <Box style={{ disaply: "flex" }}>
-          {" "}
-          <img src={iconPDF} alt="pdfFile" style={{ width: 80 }} />
-          <Typography style={{ fontSize: 14 }}>
-            {message.text.split("/").pop()}
+    <Box style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      {isPdf ? (
+        <Box style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <img src={iconPDF} alt="pdfFile" style={{ width: 60 }} />
+          <Typography
+            style={{
+              fontSize: 14,
+              maxWidth: 200,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+            title={fileName}
+          >
+            {fileName}
           </Typography>
         </Box>
-      ) : (
+      ) : isImage ? (
         <img
           src={message.text}
           alt="sentImage"
           style={{
-            width: 300,
+            width: "100%",
+            maxWidth: "300px",
             height: "auto",
             objectFit: "cover",
             borderRadius: 8,
             display: "block",
           }}
         />
+      ) : (
+        <Box style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <img src={DefaultFileIcon} alt="defaultFile" style={{ width: 60 }} />
+          <Typography
+            style={{
+              fontSize: 14,
+              maxWidth: 200,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+            title={fileName}
+          >
+            {fileName}
+          </Typography>
+        </Box>
       )}
 
-      <Time
-        style={{
-          position: "absolute",
-          bottom: 8,
-          right: 8,
-          display: "flex",
-          alignItems: "center",
-          gap: 6,
-          background: "rgba(255, 255, 255, 0.8)",
-          padding: "4px 8px",
-          borderRadius: 6,
-          color: "#000",
-          fontSize: "12px",
-        }}
-      >
+      <Time>
         <DownloadIcon
-          onClick={(e)=>{downloadMedia(e,message.text)}}
+          onClick={(e) => downloadMedia(e, message.text)}
           style={{
             padding: 6,
             border: "1px solid #1976d2",
@@ -133,4 +140,5 @@ const TextMessage = ({ message }) => {
     </>
   );
 };
+
 export default Message;

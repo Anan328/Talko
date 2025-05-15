@@ -16,7 +16,7 @@ const StyledDivider = styled(Divider)`
 `;
 
 function Conversations({ searchText }) {
-  const { account } = useContext(AccountContext);
+  const { account,socket,setActiveUsers } = useContext(AccountContext);
   const [users, setUsers] = useState([]);
   useEffect(() => {
     const fetchData = async () => {
@@ -29,7 +29,13 @@ function Conversations({ searchText }) {
       }
     };
     fetchData();
-  }, []);
+  }, [searchText]);
+  useEffect(()=>{
+    socket.current.emit('addUsers',account);
+    socket.current.on("getUsers",users=>{
+      setActiveUsers(users)
+    })
+  },[socket,account,users,setActiveUsers])
 
   const filteredUsers = (users || []).filter((user) => {
     return user?.name?.toLowerCase().includes(searchText.toLowerCase());

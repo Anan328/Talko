@@ -36,6 +36,10 @@ const InputField = styled(InputBase)`
   padding: 20px;
   padding-left: 25px;
   font-size: 14px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scrollbar-width:none;
+  wordBreak: 'break-word';
   height: 20px;
   width: 100%;
 `;
@@ -86,6 +90,7 @@ function Footer({ sendText, setValue, value, file, setFile,setImage }) {
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => sendText(e)}
           value={value}
+          multiline
         />
       </Search>
       <MicIcon />

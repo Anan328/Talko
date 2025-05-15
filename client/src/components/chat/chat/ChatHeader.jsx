@@ -1,9 +1,9 @@
 import { Box, Typography, styled } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import SearchIcon from "@mui/icons-material/Search";
-import React from "react";
+import React, { useContext } from "react";
 import { emptyProfilePicture } from "../../../constants/data";
-
+import { AccountContext } from "../../../context/AccountProvider";
 const Header = styled(Box)`
   background: #ededed;
   height: 44px;
@@ -45,13 +45,24 @@ const RightContainer = styled(Box)`
     cursor: pointer;
   }
 `;
-function ChatHeader({person}) {
+function ChatHeader({ person }) {
+  const { activeUsers } = useContext(AccountContext);
   return (
     <Header>
       <Image src={person.picture || emptyProfilePicture} alt="display" />
       <Box>
         <Name>{person.name}</Name>
-        <Status>Offline</Status>
+        <Status
+          style={{
+            color: activeUsers?.find((user) => user.sub === person.sub)
+              ? "green"
+              : "grey",
+          }}
+        >
+          {activeUsers?.find((user) => user.sub === person.sub)
+            ? "Online"
+            : "Offline"}
+        </Status>
       </Box>
       <RightContainer>
         <SearchIcon />
