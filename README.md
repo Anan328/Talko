@@ -13,6 +13,7 @@
 - ⚡ **Socket.IO** for real-time communication
 - 🕓 **Chat Timestamps** 
 - 🧠 **Scalable Backend with Express & MongoDB**
+- ⏬ **Download sent files and Photos**
 
 ---
 

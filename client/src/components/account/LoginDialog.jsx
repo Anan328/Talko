@@ -69,13 +69,13 @@ function LoginDialog() {
     <Dialog open={true} PaperProps={{ sx: dialogStyle }} hideBackdrop={true}>
       <Component>
         <Container>
-          <Title>To use WhatsApp on your computer:</Title>
+          <Title>To use Talko on your computer:</Title>
           {/* Typography is similar to a p tag in HTML */}
           <StyledList>
-            <ListItem>1. Open WhatsApp on your phone</ListItem>
-            <ListItem>2. Tap Menu settings and select WhatsApp Web</ListItem>
+            <ListItem>1. Click the "Sign in with Google" button</ListItem>
+            <ListItem>2. Choose your Google account</ListItem>
             <ListItem>
-              3. Point your phone to this screen to capture the code
+              3. Start chatting instantly with people
             </ListItem>
           </StyledList>
         </Container>

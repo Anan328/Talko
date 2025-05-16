@@ -70,13 +70,13 @@ const Profile = () => {
       <DescriptionContainer>
         <Typography>
           This is not your username or pin. This name will be visible to your
-          WhatsApp contacts.
+          Talko contacts.
         </Typography>
       </DescriptionContainer>
       <BoxWrapper>
         <Typography>About</Typography>
         <IconWrapper>
-          <Typography>Hey there! I am using WhatsApp</Typography>
+          <Typography>Hey there! I am using Talko</Typography>
           <EditOutlinedIcon />
         </IconWrapper>
       </BoxWrapper>
