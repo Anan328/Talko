@@ -11,7 +11,7 @@
 - 📎 **Send Text & File Attachments**
 - 🎨 **Material UI** for sleek, responsive design
 - ⚡ **Socket.IO** for real-time communication
-- 🕓 **Chat Timestamps** & typing indicators
+- 🕓 **Chat Timestamps** 
 - 🧠 **Scalable Backend with Express & MongoDB**
 
 ---
