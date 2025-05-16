@@ -7,10 +7,28 @@ const AccountProvider = ({ children }) => {
   const [account, setAccount] = useState(null);
   const [person, setPerson] = useState({});
   const [activeUsers, setActiveUsers] = useState([]);
+  const [newMessageFlag, setNewMessageFlag] = useState(false);
   const socket = useRef();
   useEffect(() => {
-    socket.current = io("http://localhost:9000"); // or 'ws://localhost:9000' was means webSocket
-  }, []);
+    socket.current = io("http://localhost:9000", {
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 1000,
+    });
+
+    socket.current.on("connect", () => {
+      console.log("Socket connected:", socket.current.id);
+
+      //Re-register user on the server after reconnect
+      if (account) {
+        socket.current.emit("addUsers", account);
+      }
+    });
+
+    return () => {
+      socket.current.disconnect(); // Clean up on unmount
+    };
+  }, [account]);
 
   return (
     <AccountContext.Provider
@@ -22,6 +40,8 @@ const AccountProvider = ({ children }) => {
         socket,
         activeUsers,
         setActiveUsers,
+        newMessageFlag,
+        setNewMessageFlag
       }}
     >
       {children}

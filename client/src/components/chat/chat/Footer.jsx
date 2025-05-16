@@ -84,14 +84,20 @@ function Footer({ sendText, setValue, value, file, setFile,setImage }) {
         onChange={(e) => onFileChange(e)}
       />
       <Search>
-        <InputField
-          placeholder="Type a message"
-          inputProps={{ "aria-label": "search" }}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => sendText(e)}
-          value={value}
-          multiline
-        />
+      <InputField
+  placeholder="Type a message"
+  inputProps={{ "aria-label": "search" }}
+  onChange={(e) => setValue(e.target.value)}
+  onKeyDown={(e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();  // Prevent newline
+      sendText(e);
+    }
+  }}
+  value={value}
+  multiline
+/>
+
       </Search>
       <MicIcon />
     </Container>

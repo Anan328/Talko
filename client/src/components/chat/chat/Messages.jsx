@@ -4,6 +4,7 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import { AccountContext } from "../../../context/AccountProvider";
 import { newMessage, getMessages } from "../../../service/api";
 import Message from "./Message";
+
 const Wrapper = styled(Box)`
   display: flex;
   flex-direction: column;
@@ -24,9 +25,19 @@ function Messages({ person, conversation }) {
   const [message, setMessage] = useState([]);
   const [file, setFile] = useState();
   const [image, setImage] = useState("");
-  const [newMessageFlag, setNewMessageFlag] = useState(false);
-  const { account } = useContext(AccountContext);
+  const [incomingMessage, setIncomingMessage] = useState(null);
+  const { account, socket,newMessageFlag,setNewMessageFlag } = useContext(AccountContext);
   const messagesEndRef = useRef(null);
+
+  useEffect(() => {
+    socket.current.on("getMessage", (data) => {
+      setIncomingMessage({
+        ...data,
+        createdAt: Date.now(),
+      });
+    });
+  }, [socket]);
+
   useEffect(() => {
     const getMessageDetails = async () => {
       let data = await getMessages(conversation?._id);
@@ -39,6 +50,14 @@ function Messages({ person, conversation }) {
       messagesEndRef.current.scrollTop = messagesEndRef.current.scrollHeight;
     }
   }, [message]);
+
+  useEffect(() => {
+    incomingMessage &&
+      conversation?.members?.includes(incomingMessage.senderId) &&
+      setMessage((prev) => [...prev, incomingMessage]);
+      // console.log(Message);
+      
+  }, [incomingMessage, conversation]);
   const sendText = async (e) => {
     const code = e.keyCode || e.which;
     // enter key
@@ -66,6 +85,8 @@ function Messages({ person, conversation }) {
       setImage("");
       setNewMessageFlag((prev) => !prev);
       // console.log(message);
+
+      socket.current.emit("sendMessage", message);
       await newMessage(message);
     }
   };
