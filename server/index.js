@@ -9,7 +9,7 @@ const app = express();
 const PORT = 8000;
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: true,
     methods: "GET,POST,PUT,DELETE",
     credentials: true,
   })
