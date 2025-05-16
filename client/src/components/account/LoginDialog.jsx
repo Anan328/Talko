@@ -7,6 +7,7 @@ import { AccountContext } from "../../context/AccountProvider";
 import { addUser } from "../../service/api";
 
 
+
 const Component = styled(Box)`
   display: flex;
 `;
@@ -52,12 +53,13 @@ const dialogStyle = {
 };
 
 function LoginDialog() {
-  const { setAccount } = useContext(AccountContext);
+  const {setAccount } = useContext(AccountContext);
 
   const onLoginSuccess = async (res) => {
     const decoded = jwtDecode(res.credential);
     // console.log('Login Success',decoded);
     setAccount(decoded);
+    sessionStorage.setItem('loggedUser',JSON.stringify(decoded))
     await addUser(decoded);
   };
   const onLoginError = (err) => {

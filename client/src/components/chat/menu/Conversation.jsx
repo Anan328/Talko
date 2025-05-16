@@ -21,41 +21,48 @@ const UserName = styled(Typography)`
   font-size: 16px;
   font-weight: 500;
   padding: 10px 1px;
-  margin-bottom:-15px;
+  margin-bottom: -15px;
   color: #111b21;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 `;
-const Container = styled("Box")`
+const Container = styled(Box)`
   display: flex;
 `;
-const TimeStamp = styled("Typography")`
+const TimeStamp = styled(Typography)`
   font-size: 12px;
   margin-left: auto;
   color: #00000099;
   margin-right: 20px;
 `;
-const Text = styled("Typography")`
+const Text = styled(Typography)`
   font-size: 14px;
   color: rgba(0, 0, 0, 0.6);
-  margin-top: 20px;
+  margin-bottom: 20px;
 `;
 function Conversation({ user }) {
   const { account, setPerson, newMessageFlag } = useContext(AccountContext);
-  const [message, setMesage] = useState({});
+  const [message, setMessage] = useState({});
   useEffect(() => {
     const getConversationDetails = async () => {
       const data = await getConversation({
         senderId: account.sub,
         receiverId: user.sub,
       });
-      setMesage({ text: data?.message, timestamp: data?.updatedAt });
+      console.log(account.sub, user.sub);
+
+      setMessage({
+        text: data?.message,
+        timestamp: data?.updatedAt
+      });
+      console.log(data);
     };
     getConversationDetails();
   }, [newMessageFlag, account.sub, user.sub]);
   const getUser = async () => {
     setPerson(user);
+    console.log(message);
     await setConversation({ senderId: account.sub, receiverId: user.sub });
   };
   return (
@@ -70,7 +77,7 @@ function Conversation({ user }) {
             <TimeStamp>{formatDate(message?.timestamp)}</TimeStamp>
           )}
         </Container>
-        <Box style={{marginBottom:'200px'}}>
+        <Box style={{ marginBottom: "200px" }}>
           <Text>
             {message?.text?.includes("localhost") ? "media" : message.text}
           </Text>

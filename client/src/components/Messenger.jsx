@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext,useEffect } from "react";
 import { AppBar, Toolbar, styled, Box } from "@mui/material";
 import LoginDialog from "./account/LoginDialog";
 import { AccountContext } from "../context/AccountProvider";
@@ -22,7 +22,11 @@ const LoginHeader = styled(AppBar)`
 `;
 
 function Messenger() {
-  const { account } = useContext(AccountContext);
+  const { account,setAccount } = useContext(AccountContext);
+  useEffect(() => {
+    const stored = sessionStorage.getItem("loggedUser");
+    if (stored) setAccount(JSON.parse(stored));
+  }, [setAccount]);
   return (
     <Component>
       {account ? (

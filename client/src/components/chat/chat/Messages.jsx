@@ -35,8 +35,9 @@ function Messages({ person, conversation }) {
         ...data,
         createdAt: Date.now(),
       });
+      setNewMessageFlag((prev) => !prev);
     });
-  }, [socket]);
+  }, [socket,setNewMessageFlag]);
 
   useEffect(() => {
     const getMessageDetails = async () => {
@@ -85,7 +86,6 @@ function Messages({ person, conversation }) {
       setImage("");
       setNewMessageFlag((prev) => !prev);
       // console.log(message);
-
       socket.current.emit("sendMessage", message);
       await newMessage(message);
     }

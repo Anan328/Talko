@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState,useContext } from "react";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { styled } from "@mui/material";
+import { AccountContext } from "../../../context/AccountProvider";
 
 const MenuOption = styled(MenuItem)`
   font-size: 14px;
@@ -11,12 +12,17 @@ const MenuOption = styled(MenuItem)`
 `;
 function HeaderMenu({setOpenDrawer}) {
   const [open, setOpen] = useState(null);
+  const {setAccount } = useContext(AccountContext);
   const handleClose = () => {
     setOpen(null);
   };
   const handleClick = (e) => {
     setOpen(e.currentTarget);
   };
+  const handleLogout = ()=>{
+    sessionStorage.removeItem('loggedUser');
+    setAccount(null)
+  }
   return (
     <>
       <MoreVertIcon onClick={handleClick} />
@@ -37,7 +43,7 @@ function HeaderMenu({setOpenDrawer}) {
       >
         <MenuOption onClick={()=>{handleClose(); setOpenDrawer(true);}}>Profile</MenuOption>
         <MenuOption onClick={()=>{handleClose(); setOpenDrawer(true);}}>My account</MenuOption>
-        <MenuOption onClick={handleClose}>Logout</MenuOption>
+        <MenuOption onClick={()=>handleLogout()}>Logout</MenuOption>
       </Menu>
     </>
   );
